@@ -85,6 +85,10 @@ dialog form{display:grid;gap:10px;padding:16px}dialog h2{font-size:16px}
 .end{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.scroll{overflow:auto;max-height:55vh}
 dialog li{margin:4px 0}dialog ul{margin:0;padding-left:20px}
 @media(max-width:1380px){.mt th,.mt td{padding:4px 5px;white-space:nowrap}.mt td:first-child{white-space:normal}.sw{margin-right:5px}#left .mt{font-size:13px}#energies td,#energies th{padding-right:9px;white-space:nowrap;font-size:13px}main{grid-template-columns:250px minmax(0,1fr) 340px}#list .row{gap:4px}#editor{gap:6px}.unit i{padding:0 5px 0 2px}#rows button span:nth-child(3){display:none}}
+/* small laptops and tablets on their side: narrower side panels, so that the shape list and its numbers fit */
+@media(min-width:961px) and (max-width:1380px){#list .row{display:grid;grid-template-columns:1fr 1fr;gap:4px}#shapes{height:206px}#rows button{padding:0 6px;gap:6px}#rows .sw{margin-right:0}#rows button span:nth-child(3){display:none}}
+@media(min-width:961px) and (max-width:1240px){main{grid-template-columns:220px minmax(0,1fr) 296px}#shapes{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:10px}#editor{font-size:13px;gap:6px 5px}#editor .unit input{padding-left:5px}#editor .unit i{padding:0 4px 0 1px}#rotate h2,#b-dark{white-space:nowrap}#rot-hint{display:none}#fname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#rows button span:nth-child(4){display:none}}
+@media(min-width:961px) and (max-width:1039px){main{grid-template-columns:200px minmax(0,1fr) 270px}#left{padding:10px 8px}#list .row button{font-size:12px;padding:0 2px}}
 #nojs{display:none;padding:24px;font-size:16px}.nojs #nojs{display:block}.nojs header,.nojs main,.nojs footer{display:none}
 #b-menu,#tabs,#status{display:none}#undo{display:flex;gap:6px;margin-left:8px}button.fill{flex:1}
 body{touch-action:manipulation}
@@ -283,7 +287,7 @@ const Transit = (() => {
   const R_E_CM = 2.8179403205e-13, N_A = 6.02214076e23, HC_KEV_CM = 12.398419843320026e-8;
   const ENERGY_MAX = 30, MAX_SIZE = 75000, MIN_SIZE = 0.1, PARALLEL = 1e-12;
   const rad = a => a * Math.PI / 180, mod = (a, n) => ((a % n) + n) % n;
-  const VERSION = "0.5.4";
+  const VERSION = "0.5.5";
   let EL = null, CFG = null;          // element table, settings
   const setup = (elements, config) => { EL = elements; CFG = config; muCache.clear(); };
 
@@ -996,7 +1000,7 @@ function showRows() {
   const n = scene.shapes.length;
   $("rows").replaceChildren(...[...scene.shapes].reverse().map((s, r) => {
     const m = scene.materials.get(s.material), i = n - 1 - r;
-    return h("button", { role: "option", className: i === sel ? "on" : "", "aria-selected": i === sel, onclick: () => { sel = i; showRows(); showEditor(); draw(); } },
+    return h("button", { role: "option", className: i === sel ? "on" : "", "aria-selected": i === sel, title: `${m ? m.name : "Choose material"}, ${T.sizeText(s)}`, onclick: () => { sel = i; showRows(); showEditor(); draw(); } },
       swatch(m ? m.color : C.canvas), h("span", {}, `${r + 1}  ${m ? m.name : "Choose material"}`), h("span", {}, { rect: "Rect.", ellipse: "Ellipse", tube: "Tube" }[s.kind]), h("span", {}, T.sizeText(s)));
   }));
   $("b-up").disabled = !(sel >= 0 && sel < n - 1); $("b-down").disabled = !(sel > 0); $("b-dup").disabled = $("b-del").disabled = sel < 0;
