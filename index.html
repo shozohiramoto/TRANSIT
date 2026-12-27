@@ -123,6 +123,33 @@ main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:aut
 #tools{grid-area:1/1}#view{grid-area:2/1/4/2}#rotate{grid-area:4/1}#tabs{grid-area:1/2}#status{grid-area:2/2}
 main>section#left,main>section#right,#shapes{grid-area:3/2/5/3}.big main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.big #view{grid-area:2/1}button,select,.unit{min-height:34px}.unit{height:34px}
 }
+/* ---- the simple view */
+:root{--good:#3E9B6E}
+#z-page{display:none;overflow:auto;font-size:16px;line-height:1.45}.simple #z-page{display:block}.simple main,.simple header #nav,.simple #undo,.simple #fname,.simple #b-menu{display:none}.simple #cursor{display:none}
+#z-help,#z-clear{display:none}.simple #z-help,.simple #z-clear{display:block}.simple #ver{flex:1;display:inline}
+#z-in{max-width:1080px;margin:0 auto;padding:22px 20px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}#z-ask{display:grid;gap:22px}
+#z-page h2{font-size:17px;margin:0 0 10px}#z-page button,#z-page select,#z-page .unit{min-height:46px;border-radius:4px}#z-page button{padding:0 16px}#z-page select{width:100%;font-size:16px}
+#z-page .link{min-height:0;padding:0;border:0;background:none;color:var(--hover);text-decoration:underline;font-size:inherit}#z-page .link:hover{color:var(--text)}
+#z-page #z-kinds{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#z-page #z-kinds button{padding:8px 2px 6px;font-size:14px;background:var(--panel)}#z-page #z-kinds svg{display:block;margin:0 auto 4px;width:38px;height:38px}
+#z-page #z-kinds button[aria-pressed=true]{background:var(--accent);outline:2px solid var(--text);outline-offset:-2px}
+#z-page .size{display:grid;grid-template-columns:auto 118px;gap:4px 10px;align-items:center;margin-bottom:8px}#z-page .size label{color:var(--text2)}
+#z-page .unit{display:flex;align-items:center;padding-right:10px}#z-page .unit input{width:100%;border:0;background:none;outline:none;height:44px;padding-left:10px;-moz-appearance:textfield;appearance:textfield}#z-page .unit input::-webkit-inner-spin-button{-webkit-appearance:none}#z-page .unit:focus-within{border-color:var(--hover)}#z-page .unit i{font-style:normal;color:var(--text2)}
+#z-page input[type=range]{width:100%;accent-color:var(--hover);height:28px;margin:0;grid-column:1/3}
+#z-page .hint{color:var(--muted);font-size:14px;margin-top:6px}
+#z-page #z-xray{border-top:1px solid var(--raised);padding-top:14px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;color:var(--text2)}
+#z-page #z-answer{display:grid;gap:14px}
+#z-page #z-verdict{border-radius:6px;padding:16px 20px;background:var(--panel)}#z-page #z-verdict h2{font-size:28px;line-height:1.15;margin:0 0 4px}
+#z-page #z-verdict.good{background:#1F6446}#z-page #z-verdict.part{background:#7A5210}#z-page #z-verdict.dark{background:#96292B}
+#z-page #z-fix{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#z-page #z-fix button{background:var(--accent);font-weight:600}#z-page #z-fix button:hover{background:var(--hover)}#z-page #z-fix #back{background:var(--raised);font-weight:400}
+#z-page #z-pic{background:var(--canvas);border:1px solid var(--header);border-radius:6px;padding:6px}#z-page #z-pic svg{display:block;width:100%;height:auto}#z-page #z-pic text{fill:var(--text2);font-size:13px}
+#z-page #z-turn{display:grid;grid-template-columns:auto 1fr 44px;gap:12px;padding:0 10px 4px;align-items:center;color:var(--text2)}#z-page #z-turn input{grid-column:auto}
+#z-page #z-how{background:var(--panel);border-radius:6px;padding:14px 18px}
+#z-page #z-bar{position:relative;height:16px;border-radius:8px;background:var(--canvas);margin:30px 0 8px}#z-page #z-fill{height:100%;border-radius:8px;background:var(--good)}#z-page #z-mark{position:absolute;top:-5px;height:26px;width:2px;background:var(--text)}#z-page #z-mark span{position:absolute;bottom:26px;right:-2px;white-space:nowrap;font-size:14px}
+#z-page #z-note{border-left:0;color:var(--text);background:var(--raised);border-radius:6px;padding:10px 16px;font-size:15px}
+#z-page #z-more{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
+@media(max-width:960px){html .simple{overflow:hidden}}
+@media(max-width:760px){#z-in{grid-template-columns:minmax(0,1fr);padding:14px 14px 20px;gap:18px}#z-ask{gap:16px}#z-page h2{margin-bottom:7px}#z-page #z-verdict h2{font-size:24px}}
 
 </style>
 </head>
@@ -197,13 +224,37 @@ main>section#left,main>section#right,#shapes{grid-area:3/2/5/3}.big main{grid-te
   <img src="data:image/png;base64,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" alt="" width="28" height="28"><h1>TRANSIT</h1><span id="ver"></span>
   <button id="b-menu" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav">
-    <button id="b-new">New</button><button id="b-open">Open…</button><button id="b-save">Save…</button>
+    <button id="b-simple">Simple view</button><button id="b-new">New</button><button id="b-open">Open…</button><button id="b-save">Save…</button>
     <select id="examples" aria-label="Open an example"><option value="">Examples</option></select>
     <button id="b-help">Help</button>
   </nav>
+  <button id="z-help">Help</button><button id="z-clear">Clear</button>
   <span id="undo"><button id="b-undo">Undo</button><button id="b-redo">Redo</button></span>
   <span id="fname"></span>
 </header>
+<div id="z-page"><div id="z-in">
+  <section id="z-ask">
+    <div><h2>1. What shape is it, seen from above?</h2><div id="z-kinds"></div></div>
+    <div id="z-q2"><h2 id="z-t2">2. How big is it?</h2>
+      <div id="z-sizes">
+        <div class="size"><label for="z-a" id="z-la">Diameter</label><span class="unit"><input id="z-a" type="number" inputmode="decimal" min="0.01" max="75" step="any"><i>mm</i></span><input id="z-ra" type="range" min="0" max="1000" value="600" aria-label="Size"></div>
+        <div class="size" id="z-second"><label for="z-b">Thickness</label><span class="unit"><input id="z-b" type="number" inputmode="decimal" min="0.01" max="75" step="any"><i>mm</i></span><input id="z-rb" type="range" min="0" max="1000" value="350" aria-label="Thickness"></div>
+      </div>
+      <div id="z-tubes"><select id="z-tube" aria-labelledby="z-t2"></select><p class="hint">The sample fills the inside of the tube.</p></div>
+    </div>
+    <div><h2><label for="z-mat">3. What is it made of?</label></h2><select id="z-mat"></select><p class="hint">Mixed or not listed? <button id="z-draw2" class="link">Draw it yourself</button>.</p></div>
+    <div id="z-xray"><label for="z-energy">X-rays</label><select id="z-energy"></select></div>
+  </section>
+  <section id="z-answer" aria-live="polite">
+    <div id="z-verdict"><h2 id="z-v1"></h2><p id="z-v2"></p></div>
+    <div id="z-fix"></div>
+    <div id="z-note" hidden></div>
+    <div id="z-pic" hidden><svg id="z-svg" viewBox="0 0 520 250" role="img" aria-label="X-rays passing through the sample to the detector"></svg>
+      <div id="z-turn"><label for="z-ang">Turn the sample</label><input id="z-ang" type="range" min="0" max="180" step="1" value="0"><output id="z-ango">0°</output></div></div>
+    <div id="z-how" hidden><p id="z-h1"></p><div id="z-bar"><div id="z-fill"></div><div id="z-mark"><span id="z-ml"></span></div></div><p class="hint" id="z-h2"></p></div>
+    <div id="z-more"><button id="z-copy" hidden>Copy result</button><div><button id="z-draw">Draw it yourself</button><p class="hint">Any shape, mixed materials, and graphs</p></div></div>
+  </section>
+</div></div>
 <main>
   <section id="left">
     <h2>Conditions</h2>
@@ -287,7 +338,7 @@ const Transit = (() => {
   const R_E_CM = 2.8179403205e-13, N_A = 6.02214076e23, HC_KEV_CM = 12.398419843320026e-8;
   const ENERGY_MAX = 30, MAX_SIZE = 75000, MIN_SIZE = 0.1, PARALLEL = 1e-12;
   const rad = a => a * Math.PI / 180, mod = (a, n) => ((a % n) + n) % n;
-  const VERSION = "0.5.5";
+  const VERSION = "0.6.0";
   let EL = null, CFG = null;          // element table, settings
   const setup = (elements, config) => { EL = elements; CFG = config; muCache.clear(); };
 
@@ -1270,6 +1321,7 @@ function paint() {
 }
 let oldSide = 0;                 // set while the view is being enlarged: the drawing grows with it
 new ResizeObserver(() => {
+  if (!$("view").clientWidth) return;                 // the simple view is shown
   const r = $("view").getBoundingClientRect(), dpr = devicePixelRatio || 1; W = Math.max(50, r.width); H = Math.max(50, r.height);
   top_.width = Math.round(W * dpr); top_.height = Math.round(H * dpr);
   const f = oldSide ? side() / oldSide : 1; oldSide = 0;
@@ -1488,7 +1540,9 @@ async function save() {
 }
 async function copy() {
   if (!result || !scene.shapes.length || scene.shapes.some(s => s.material === null)) return toast("There is no result to copy yet");
-  const text = T.report(scene, engine.now());         // calculated again, so that it always belongs to what is on the screen
+  giveText(T.report(scene, engine.now()));            // calculated again, so that it always belongs to what is on the screen
+}
+async function giveText(text) {
   try { await navigator.clipboard.writeText(text); toast("The result was copied. Paste it wherever you like."); }
   catch { const t = h("textarea", { value: text, readOnly: true, className: "txt", style: { height: "50vh", padding: "8px" } }); dialog("Copy result", [h("p", {}, "Select the text and copy it with Ctrl+C."), t], close => [button("Close", close)]); t.select(); }
 }
@@ -1530,7 +1584,7 @@ for (const k of "xywha") $("s-" + k).addEventListener("change", () => {
   edit(s.kind === "tube" ? (k === "w" ? { w: v, h: v } : { wall: v }) : { [k]: v });
 });
 document.addEventListener("keydown", e => {
-  if (document.querySelector("dialog[open]")) return;
+  if (document.querySelector("dialog[open]") || isSimple()) return;
   if (!$("menu").hidden) {
     const b = [...$("menu").children], i = b.indexOf(document.activeElement);
     if (e.key === "Escape") { closeMenu(); top_.focus(); } else if (e.key === "ArrowDown") b[(i + 1) % b.length].focus(); else if (e.key === "ArrowUp") b[(i + b.length - 1) % b.length].focus(); else return;
@@ -1554,6 +1608,7 @@ document.addEventListener("keyup", e => { if (e.key === " ") { space = false; to
 addEventListener("blur", () => space = false);
 addEventListener("resize", () => { showProfile(); drawDetails(); });
 // ---- drawing alone, as large as the window allows
+const isSimple = () => document.body.classList.contains("simple");
 const isBig = () => document.body.classList.contains("big");
 function setBig(v) {
   if (v === isBig()) return;
@@ -1580,6 +1635,171 @@ document.addEventListener("pointerdown", e => { if (!$("nav").contains(e.target)
 small.addEventListener("change", layout); setTab("left"); layout();
 $("ver").textContent = T.VERSION; $("disclaimer").textContent = T.DISCLAIMER;
 refresh();
+// The simple view: three questions, one answer. make_html.py puts this file into app.js, whose names it uses.
+{
+const cfg = settings, run = T.makeRunner(), Z = id => $("z-" + id), LN10 = -Math.log(cfg.transmission_threshold);
+const KINDS = [["round", "Round", '<circle cx="19" cy="19" r="14"/>'], ["square", "Square", '<rect x="6" y="6" width="26" height="26"/>'],
+  ["flat", "Flat", '<rect x="3" y="15" width="32" height="8"/>'], ["tube", "In a tube", '<circle cx="19" cy="19" r="15" fill="none" stroke="#C5D0DE" stroke-width="3"/><circle cx="19" cy="19" r="11"/>']];
+const GROUPS = { "Plastics": ["Epoxy", "PEEK", "PET", "PMMA", "Polyethylene", "Polyimide", "Polypropylene", "PTFE", "PVC"], "Metals": ["Aluminum", "Copper", "Gold", "Iron", "Nickel", "Stainless steel 304", "Titanium"],
+  "Glass, ceramics, minerals": ["Alumina", "Borosilicate glass", "Calcium carbonate", "Carbon", "Silicon", "Silicon dioxide"], "Biological": ["Cellulose", "Hydroxyapatite", "Protein", "Water"] };
+const XRAYS = Object.entries(cfg.standard_energies_keV).flatMap(([line, v]) => v.choices.map(e => ({ line, e, fov: cfg.fields_of_view.find(f => f.beamline === line).id }))).sort((p, q) => q.e - p.e);
+const tubes = cfg.tube_presets.map(t => ({ ...t, inner: (t.outer_um - 2 * t.wall_um) / 1000 })).sort((p, q) => p.inner - q.inner);
+const mats = new Map(cfg.materials.map(m => [m.name, m])), listed = new Set(Object.values(GROUPS).flat());
+const other = cfg.materials.map(m => m.name).filter(n => n !== "Air" && !listed.has(n)); if (other.length) GROUPS.Other = other;   // materials added in the settings
+const blank = () => ({ kind: "", a: "", b: "", tube: "", mat: "", x: 0, ang: 0 });
+let st = blank(), was = null, wasText = "";
+const show = v => String(+(+v).toPrecision(3)), mm = v => v >= 0.1 ? `${show(v)} mm` : `${show(v * 1000)} µm`;
+const floor2 = v => { const p = 10 ** (Math.floor(Math.log10(v)) - 1); return +(Math.floor(v / p + 1e-9) * p).toPrecision(2); };
+const pos = v => 1000 * Math.log(v / 0.05) / Math.log(75 / 0.05), val = p => +(0.05 * (75 / 0.05) ** (p / 1000)).toPrecision(2);
+const ok = v => +v >= 0.01 && +v <= 75;
+
+Z("kinds").innerHTML = KINDS.map(([k, n, s]) => `<button data-k="${k}" aria-pressed="false"><svg viewBox="0 0 38 38" fill="#C5D0DE" aria-hidden="true">${s}</svg>${n}</button>`).join("");
+Z("mat").append(h("option", { value: "", textContent: "Choose…" }), ...Object.entries(GROUPS).map(([name, l]) => { const o = h("optgroup", { label: name }); o.append(...l.filter(n => mats.has(n)).map(n => h("option", { value: n, textContent: n }))); return o; }));
+Z("tube").append(h("option", { value: "", textContent: "Choose a tube…" }), ...tubes.map((t, i) => h("option", { value: i, textContent: `${t.material === "Polyimide" ? "Polyimide" : "Glass"}, inside ${show(t.inner)} mm` })));
+Z("energy").append(...XRAYS.map((x, i) => h("option", { value: i, textContent: `${x.e} keV (${x.line})` })));
+
+function shapesOf(s) {
+  const u = o => T.shape({ x: 0, y: 0, angle: 0, material: s.mat, ...o }), a = s.a * 1000;
+  if (s.kind === "round") return [u({ kind: "ellipse", w: a, h: a })];
+  if (s.kind === "square") return [u({ kind: "rect", w: a, h: a })];
+  if (s.kind === "flat") return [u({ kind: "rect", w: a, h: s.b * 1000 })];
+  const t = tubes[s.tube], d = t.outer_um - 2 * t.wall_um;
+  return [u({ kind: "ellipse", w: d, h: d }), u({ kind: "tube", w: t.outer_um, h: t.outer_um, wall: t.wall_um, material: t.material })];
+}
+const sceneOf = s => ({ energy: XRAYS[s.x].e, fov: XRAYS[s.x].fov, shapes: shapesOf(s), materials: mats, overlays: [], snap: 10 });
+function solve(s) {
+  const sc = sceneOf(s), m = Object.fromEntries(mats);
+  return [sc, T.merge(sc, [run({ scene: { shapes: sc.shapes, energy: sc.energy, fov: sc.fov }, mats: m, rays: cfg.rays, part: 0, parts: 1, slow: false, map: false })])];
+}
+// longest straight way through the sample, and the length at which 10 % is left (mm)
+const longest = s => s.kind === "tube" ? tubes[s.tube].inner : s.kind === "round" ? +s.a : s.kind === "square" ? s.a * Math.SQRT2 : Math.hypot(s.a, s.b);
+function limit(s) {
+  const e = XRAYS[s.x].e, t = s.kind === "tube" ? tubes[s.tube] : null;
+  return Math.max(0, (LN10 - (t ? 2 * t.wall_um * 1e-4 * T.mu(mats.get(t.material), e) : 0)) / T.mu(mats.get(s.mat), e) * 10);
+}
+function fixes(s) {
+  const out = [], L = limit(s);
+  if (s.kind === "tube") { const i = tubes.findLastIndex((t, i) => i < s.tube && limit({ ...s, tube: i }) > t.inner); if (i >= 0) out.push([`Try a ${show(tubes[i].inner)} mm tube`, { tube: i }]); }
+  else {
+    const v = s.kind === "round" ? L : s.kind === "square" ? L / Math.SQRT2 : L > +s.b ? Math.sqrt(L * L - s.b * s.b) : 0;
+    if (v >= 0.011) out.push([`Try ${mm(floor2(v))} ${s.kind === "flat" ? "wide" : ""}`.trim(), { a: floor2(v) }]);
+  }
+  if (s.x > 0) out.push([`Try ${XRAYS[0].e} keV (${XRAYS[0].line})`, { x: 0 }]);
+  return out;
+}
+const ready = s => s.kind && s.mat && (s.kind === "tube" ? s.tube !== "" : ok(s.a) && (s.kind !== "flat" || ok(s.b)));
+
+function picture(sc) {
+  const s = st, big = s.kind === "tube" ? tubes[s.tube].outer_um : Math.max(...sc.shapes.map(q => q.kind === "rect" ? Math.hypot(q.w, q.h) : q.w));
+  const k = 150 / big, cx = 215, cy = 118, H = 95, N = 95, half = H / k, a = s.ang;
+  const strip = T.shadowStrip(T.profile(sc, Object.fromEntries(mats), a), half, N), y = p => cy + H - (p + .5) * 2 * H / N;
+  const rays = Array.from({ length: 11 }, (_, i) => { const p = Math.round((i + .5) * N / 11 - .5), yy = y(p), v = Math.min(1, strip[p]);
+    return `<line x1="24" x2="${cx}" y1="${yy}" y2="${yy}" stroke="#66C8F0" stroke-width="1.5"/><line x1="${cx}" x2="428" y1="${yy}" y2="${yy}" stroke="#66C8F0" stroke-width="1.5" opacity="${v.toFixed(3)}"/>`; }).join("");
+  const body = sc.shapes.map(q => { const c = mats.get(q.material).color, w = q.w * k, h = q.h * k;
+    return q.kind === "rect" ? `<rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" fill="${c}"/>` : q.kind === "tube" ? `<circle r="${(w - q.wall * k) / 2}" fill="none" stroke="${c}" stroke-width="${q.wall * k}"/>` : `<circle r="${w / 2}" fill="${c}"/>`; }).join("");
+  const cells = Array.from(strip, (v, p) => { const g = Math.round(255 * Math.min(1, v)); return `<rect x="430" y="${(y(p) - H / N).toFixed(2)}" width="26" height="${(2 * H / N + .4).toFixed(2)}" fill="rgb(${g},${g},${g})"/>`; }).join("");
+  Z("svg").innerHTML = `${rays}<g transform="translate(${cx} ${cy}) rotate(${a})">${body}</g>${cells}<rect x="430" y="${cy - H}" width="26" height="${2 * H}" fill="none" stroke="#566A80"/>
+    <text x="24" y="240">X-rays →</text><text x="${cx}" y="240" text-anchor="middle">Your sample</text><text x="443" y="240" text-anchor="middle">Shadow</text>`;
+}
+
+function answer(from) {
+  const s = st;
+  for (const b of Z("kinds").children) b.setAttribute("aria-pressed", b.dataset.k === s.kind);
+  const tube = s.kind === "tube";
+  Z("sizes").hidden = tube; Z("tubes").hidden = !tube; Z("second").hidden = s.kind !== "flat";
+  Z("t2").textContent = tube ? "2. Which tube?" : "2. How big is it?";
+  Z("la").textContent = { square: "Side", flat: "Width" }[s.kind] || "Diameter";
+  for (const [i, r, v] of [["a", "ra", s.a], ["b", "rb", s.b]]) { if (from !== i) Z(i).value = v; if (ok(v) && from !== r) Z(r).value = pos(v); }
+  Z("tube").value = s.tube; Z("mat").value = s.mat; Z("energy").value = s.x;
+  const full = ready(s), box = Z("verdict");
+  for (const i of ["pic", "how", "copy"]) Z(i).hidden = !full;
+  Z("fix").replaceChildren(); Z("note").hidden = true; box.className = "";
+  if (!full) {
+    const bad = !tube && (s.a !== "" && !ok(s.a) || s.kind === "flat" && s.b !== "" && !ok(s.b));
+    Z("v1").textContent = bad ? "Check the size" : "Will the X-rays get through?";
+    Z("v2").textContent = bad ? "Enter a size from 0.01 to 75 mm." : !s.kind ? "Answer the three questions to find out. Start with the shape." : !(tube ? s.tube !== "" : ok(s.a) && (s.kind !== "flat" || ok(s.b))) ? (tube ? "Next: choose the tube." : "Next: enter the size.") : "Next: choose the material.";
+    if (!s.kind) { const b = h("button", { textContent: "Show an example" }); b.onclick = () => { st = { ...blank(), kind: "round", a: 5, mat: "Aluminum" }; answer(); }; Z("fix").append(b); }
+    return;
+  }
+  const [sc, r] = solve(s), all = r.darkCount[0] === r.darkCount[1], pct = T.percent(r.darkestT);
+  box.className = !r.tooDark ? "good" : all ? "dark" : "part";
+  Z("v1").textContent = !r.tooDark ? "Passes well" : all ? "Too dark" : "Partly dark";
+  Z("v2").textContent = !r.tooDark ? `Even at the darkest place, ${pct} of the X-rays get through.`
+    : all ? `At the darkest place, ${pct} of the X-rays get through, whichever way the sample is turned.`
+    : s.kind === "flat" ? `When the X-rays run along the plate, ${pct} get through. From the other directions they pass.` : `At some angles, only ${pct.replace("less than", "under")} of the X-rays get through.`;
+  if (r.tooDark) for (const [text, change] of fixes(s)) { const b = h("button", { textContent: text }); b.onclick = () => { was = { ...st }; wasText = change.x === 0 ? `${XRAYS[st.x].e} keV` : change.tube !== undefined ? `the ${show(tubes[st.tube].inner)} mm tube` : mm(st.a); st = { ...st, ...change }; aim(); answer(); }; Z("fix").append(b); }
+  if (was) { const b = h("button", { id: "back", textContent: `Back to ${wasText}` }); b.onclick = () => { st = was; was = null; answer(); }; Z("fix").append(b); }
+  const f = T.radiusOf(sc.fov) * 2 / 1000, notes = [];
+  if (r.outside.length) notes.push(`The sample is wider than the field of view (${show(f)} mm), so only its middle part is in the image.`);
+  const lt = T.limitText(sc); if (lt) notes.push(lt);
+  if (notes.length) { Z("note").hidden = false; Z("note").textContent = notes.join(" "); }
+  Z("turn").hidden = !["square", "flat"].includes(s.kind); Z("ang").value = s.ang; Z("ango").textContent = `${s.ang}°`;
+  picture(sc);
+  const L = limit(s), long = longest(s), top = Math.max(L, long) * 1.12, name = s.mat;
+  Z("h1").textContent = L > 0 ? `At ${sc.energy} keV, X-rays can go through up to about ${mm(floor2(L))} of ${name}.` : `At ${sc.energy} keV, the tube alone is too dark.`;
+  Z("fill").style.width = `${long / top * 100}%`; Z("fill").style.background = long < L ? "var(--good)" : "var(--err)";
+  Z("mark").style.left = `${L / top * 100}%`; Z("ml").textContent = L > 0 ? mm(floor2(L)) : ""; const near = L / top < .2; Z("ml").style.right = near ? "auto" : "-2px"; Z("ml").style.left = near ? "0" : "auto";
+  Z("h2").textContent = `Longest way through your sample: ${mm(long)}. The mark is where 10 % is left.`;
+}
+function aim() { if (ready(st)) st.ang = ["square", "flat"].includes(st.kind) ? Math.round(solve(st)[1].darkestAngle) : 0; }
+const put = (c, from) => { st = { ...st, ...c }; was = null; aim(); answer(from); };
+
+Z("kinds").onclick = e => { const b = e.target.closest("button"); if (b) put({ kind: b.dataset.k }); };
+for (const [i, r, key] of [["a", "ra", "a"], ["b", "rb", "b"]]) { Z(i).oninput = e => put({ [key]: e.target.value }, i); Z(r).oninput = e => put({ [key]: val(e.target.value) }, r); }
+Z("tube").onchange = e => put({ tube: e.target.value === "" ? "" : +e.target.value });
+Z("mat").onchange = e => put({ mat: e.target.value });
+Z("energy").onchange = e => put({ x: +e.target.value });
+Z("ang").oninput = e => { st.ang = +e.target.value; Z("ango").textContent = `${st.ang}°`; picture(sceneOf(st)); };
+Z("clear").onclick = () => { st = blank(); was = null; answer(); };
+Z("copy").onclick = () => giveText(T.report(...solve(st)));
+Z("help").onclick = () => dialog("Help", [h("p", {}, "TRANSIT estimates how much of the X-ray beam gets through your sample as it turns."),
+  h("ul", {}, h("li", {}, `Passes well: more than ${g(T.threshold() * 100)} % gets through at every angle.`), h("li", {}, `Partly dark: at some angles, ${g(T.threshold() * 100)} % or less gets through.`), h("li", {}, `Too dark: at every angle, ${g(T.threshold() * 100)} % or less gets through somewhere.`)),
+  h("p", {}, h("b", {}, "Your sample stays in this page. "), "It is not sent anywhere and not stored. It is gone when you close or reload the page."), h("p", {}, T.DISCLAIMER), h("p", {}, T.ASSUMPTIONS)], close => [button("Close", close)]);
+
+// ---- between the two screens. The address ends in #draw on the drawing screen, so the browser's Back button works too.
+const same = JSON.stringify, question = s => same({ ...s, ang: 0 });
+let shared = "";                 // the answers that the drawing already shows
+function toDrawing() {
+  if (!ready(st) || question(st) === shared) return;
+  const sc = sceneOf(st), lost = scene.shapes.length && changed();
+  pushUndo();
+  scene.shapes = sc.shapes; scene.energy = sc.energy; scene.fov = sc.fov;
+  scene.materials = new Map(scene.materials); for (const s of sc.shapes) scene.materials.set(s.material, mats.get(s.material));
+  shared = question(st); result = null; prof = null; $("results").hidden = true; sel = -1; ownEnergy = false; needsFit = true; setTool("select"); refresh(); setAngle(st.ang);
+  if (lost) toast("Your earlier drawing was replaced. Undo brings it back.");
+}
+function answersOf() {           // the drawing as answers to the three questions, or null
+  const x = XRAYS.findIndex(q => q.e === scene.energy && q.fov === scene.fov), [s, t] = scene.shapes, n = scene.shapes.length;
+  const plain = q => q.x === 0 && q.y === 0 && mats.has(q.material) && q.material !== "Air" && same(scene.materials.get(q.material)) === same(mats.get(q.material));
+  if (x < 0 || !n || n > 2 || !scene.shapes.every(plain)) return null;
+  const a = { ...blank(), x, mat: s.material }, w = s.w / 1000, v = s.h / 1000;
+  if (n === 2) {
+    const i = t.kind === "tube" && s.kind === "ellipse" && s.w === s.h ? tubes.findIndex(q => q.material === t.material && q.outer_um === t.w && q.wall_um === t.wall && Math.abs(q.inner - w) < 1e-6) : -1;
+    return i < 0 ? null : { ...a, kind: "tube", tube: i };
+  }
+  if (!ok(w) || !ok(v)) return null;
+  if (s.kind === "ellipse") return w === v ? { ...a, kind: "round", a: w } : null;
+  return s.kind !== "rect" ? null : w === v ? { ...a, kind: "square", a: w } : { ...a, kind: "flat", a: Math.max(w, v), b: Math.min(w, v) };
+}
+function fromDrawing() {
+  if (!scene.shapes.length) return;
+  const a = answersOf();
+  if (a && question(a) === question(st)) { shared = question(st); return; }
+  st = a || blank(); was = null; shared = a ? question(a) : "";
+  if (a) aim(); else toast("This drawing has more than the simple view can show. It is kept: press Draw it yourself to go back to it.");
+}
+function switchTo(simple) {
+  if (document.querySelector("dialog[open]")) document.querySelector("dialog[open]").close();
+  closeMenu(); setBig(false); document.body.classList.toggle("simple", simple);
+  if (simple) { fromDrawing(); answer(); Z("page").scrollTop = 0; } else { toDrawing(); showProfile(); drawDetails(); }
+}
+const go = to => { location.hash = to; };
+addEventListener("hashchange", () => { const simple = location.hash !== "#draw"; if (simple !== isSimple()) switchTo(simple); });
+for (const i of ["draw", "draw2"]) Z(i).onclick = () => go("draw");
+on("b-simple", () => go("simple"));
+switchTo(location.hash !== "#draw");
+}
+
 window.transit = { get scene() { return scene; }, get result() { return result; }, get rotation() { return rotation; }, px, beamPlace, view: (s, x, y) => { scale = s; cx = x; cy = y; needsFit = false; paint(); }, workers: () => engine.size };
 }
 
